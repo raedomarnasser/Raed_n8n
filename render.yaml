@@ -1,10 +1,8 @@
-# Use this Blueprint to deploy n8n on Render
-
 services:
   - type: web
-    name: n8n-service
-    runtime: image
     plan: free
+    runtime: image
+    name: n8n-service
 
     image:
       url: docker.io/n8nio/n8n:1.100.1
@@ -38,15 +36,6 @@ services:
         fromDatabase:
           name: n8n-db
           property: user
-
-      - key: N8N_HOST
-        value: n8n-service.onrender.com
-
-      - key: N8N_PORT
-        value: "5678"
-
-      - key: N8N_PROTOCOL
-        value: https
 
 databases:
   - name: n8n-db
